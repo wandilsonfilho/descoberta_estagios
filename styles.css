@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block');
+
+:root {
+  color-scheme: light;
+  --brand-blue: #2563EB;
+  --brand-blue-deep: #1E40AF;
+  --brand-navy: #123B70;
+  --sidebar-surface: #1E40AF;
+  --accent-orange: #EA580C;
+  --accent-orange-soft: #FFEDD5;
+  --accent-orange-text: #9A3412;
+  --page-surface: #F8FAFC;
+  --card-surface: #FFFFFF;
+  --content-text: #0F172A;
+  --muted-text: #475569;
+  --subtle-border: #CBD5E1;
+  --card-radius: 12px;
+  --card-shadow: 0 1px 3px rgb(15 23 42 / 8%), 0 4px 12px rgb(15 23 42 / 4%);
+  --card-shadow-hover: 0 8px 20px rgb(15 23 42 / 10%);
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--page-surface);
+  color: var(--content-text);
+  font-family: "PT Sans", sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  text-decoration: none;
+}
+
+button:not(:disabled),
+[role="switch"] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-orange);
+  outline-offset: 3px;
+}
+
+::selection {
+  background-color: var(--brand-blue);
+  color: #FFFFFF;
+}
+
+#app-sidebar {
+  background: linear-gradient(160deg, var(--brand-navy), #0B2850);
+}
+
+#app-sidebar .bg-navy-container {
+  background-color: var(--sidebar-surface);
+}
+
+#app-sidebar a:hover:not([aria-current="page"]) {
+  background-color: var(--sidebar-surface);
+  color: #FFFFFF;
+}
+
+#student-avatar img {
+  object-position: center top;
+  transform: scale(1.16);
+  transform-origin: center top;
+}
+
+#company-logo {
+  filter: brightness(1.35) saturate(1.1);
+  transform: scale(1.25);
+}
+
+[data-job-card] {
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  transition: box-shadow 180ms ease, transform 180ms ease, border-color 180ms ease;
+}
+
+[data-job-card]:hover {
+  border-color: var(--brand-blue);
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-2px);
+}
+
+#publish-job-form input:focus,
+#publish-job-form select:focus,
+#filter-area:focus,
+#filter-modality:focus,
+#filter-shift:focus,
+#filter-hours:focus {
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 0 3px rgb(37 99 235 / 16%);
+}
+
+table {
+  width: 100%;
+}
+
+th,
+td {
+  vertical-align: middle;
+}
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+@media (max-width: 640px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  #app-sidebar {
+    min-height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

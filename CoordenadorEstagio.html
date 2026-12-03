@@ -1,0 +1,315 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coordenador de Estágio (IES) — Auditoria e Homologação — EstágioMatch</title>
+  <link rel="icon" type="image/svg+xml" href="../images/estagiomatch-logo.svg">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../tailwind.config.js"></script>
+  
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barra Lateral Institucional (Shell idêntico) -->
+    <aside id="app-sidebar" class="bg-navy text-on-navy w-full lg:w-72 lg:min-h-[1024px] shrink-0 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-navy-container" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="p-xl flex flex-col gap-2xl">
+        <div class="flex items-center justify-between gap-md">
+          <a href="index.html" aria-label="Voltar ao início do EstágioMatch" class="flex items-center gap-md rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">school</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-lg text-on-navy" data-design-text-token="title-lg">EstágioMatch</span>
+              <span class="font-label text-label-sm text-outline-variant" data-design-text-token="label-sm">Conciliação Acadêmica</span>
+              <span class="font-label text-label-sm text-outline-variant">Protótipo • dados não salvos</span>
+            </div>
+          </a>
+          <button id="mobile-nav-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Alternar menu de navegação" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-navy-container text-on-navy border border-outline hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+
+        <nav id="sidebar-nav" aria-label="Navegação do Coordenador IES" class="hidden lg:flex flex-col gap-xs">
+          <a href="#auditoria-tce" aria-current="page" class="flex items-center justify-between gap-sm px-md py-md rounded bg-primary text-on-primary transition-colors duration-state-change">
+            <span class="flex items-center gap-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">fact_check</span>
+              <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Auditoria e Homologação</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[24px] h-6 px-sm rounded-full bg-primary text-on-primary tabular-nums shrink-0 border border-on-primary">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">7</span>
+            </span>
+          </a>
+          <a href="MinhaGradeHoraria.html" class="flex items-center justify-between gap-sm px-md py-md rounded text-on-navy-container hover:bg-navy-container transition-colors duration-state-change">
+            <span class="flex items-center gap-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">calendar_month</span>
+              <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Visão do Estudante</span>
+            </span>
+          </a>
+          <a href="EmpresaRecrutador.html" class="flex items-center justify-between gap-sm px-md py-md rounded text-on-navy-container hover:bg-navy-container transition-colors duration-state-change">
+            <span class="flex items-center gap-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">business_center</span>
+              <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Visão da Empresa</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-md p-xl border-t border-navy-container">
+        <div class="p-md rounded-md bg-navy-container flex flex-col gap-xs">
+          <div class="flex items-center gap-xs text-success">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Coordenadoria de Estágios</span>
+          </div>
+          <span class="font-label text-label-md text-on-navy" data-design-text-token="label-md">Prof. Dr. Ricardo Mendes</span>
+          <span class="font-mono text-mono-sm text-outline-variant tabular-nums" data-design-text-token="mono-sm">Centro Univ. Paulista</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Área Principal -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Cabeçalho Superior com Seletor de Perfil -->
+      <header class="bg-surface-container-lowest border-b border-outline-variant px-lg lg:px-2xl py-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md sticky top-0 z-20">
+        <div class="flex items-center gap-sm">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Portal Institucional IES</span>
+          <span class="text-outline" aria-hidden="true">/</span>
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Auditoria e Homologação de TCE</span>
+        </div>
+
+        <div class="flex items-center gap-sm flex-wrap" role="group" aria-label="Seletor de visão do sistema">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Visão:</span>
+          <div class="inline-flex items-center p-xs rounded bg-surface-container-low border border-outline-variant gap-xs">
+            <a href="MinhaGradeHoraria.html" class="px-md py-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Estudante</span>
+            </a>
+            <a href="EmpresaRecrutador.html" class="px-md py-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Empresa</span>
+            </a>
+            <button type="button" aria-pressed="true" class="px-md py-xs rounded-sm bg-navy text-on-navy font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Coordenador IES</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Conteúdo Principal -->
+      <main id="auditoria-tce" class="flex-1 p-lg lg:p-2xl max-w-7xl w-full mx-auto flex flex-col gap-xl">
+
+        <div class="flex flex-col gap-xs">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Painel de Auditoria e Homologação (IES)</h1>
+          <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">
+            Verificação de conformidade pedagógica, matrícula ativa e ausência de choque horário antes da emissão do Termo de Compromisso.
+          </p>
+        </div>
+
+        <!-- Dashboard com Indicadores -->
+        <section aria-label="Indicadores da Coordenadoria de Estágios" class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-sm flex flex-col justify-between gap-md h-full">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">TCEs Pendentes de Homologação</h2>
+              <span class="w-9 h-9 rounded bg-primary-container text-on-primary-container inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md">pending_actions</span>
+              </span>
+            </header>
+            <div class="flex items-center gap-sm">
+              <span class="font-headline text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">7</span>
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">aguardando parecer técnico</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-sm flex flex-col justify-between gap-md h-full">
+            <header class="flex items-center justify-between gap-md">
+              <h2 class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Estágios Ativos</h2>
+              <span class="w-9 h-9 rounded bg-success-container text-on-success-container inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md">verified</span>
+              </span>
+            </header>
+            <div class="flex items-center gap-sm">
+              <span class="font-headline text-headline-lg text-on-success-container tabular-nums" data-design-text-token="headline-lg">142</span>
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">termos vigentes no semestre</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-sm flex flex-col justify-between gap-md h-full">
+            <header class="flex items-center justify-between gap-md">
+              <h2 class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Alertas de Incompatibilidade</h2>
+              <span class="w-9 h-9 rounded bg-warning-container text-on-warning-container inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md">warning</span>
+              </span>
+            </header>
+            <div class="flex items-center gap-sm">
+              <span class="font-headline text-headline-lg text-on-warning-container tabular-nums" data-design-text-token="headline-lg">2</span>
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">processos em ajuste de turno</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Painel de Auditoria de Processo Específico -->
+        <section aria-labelledby="audit-process-title" class="bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm overflow-hidden flex flex-col">
+
+          <!-- Cabeçalho do Processo em Auditoria -->
+          <div class="bg-navy text-on-navy p-xl flex flex-col lg:flex-row lg:items-center lg:justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <div class="flex flex-wrap items-center gap-sm">
+                <span class="font-mono text-mono-sm text-outline-variant tabular-nums" data-design-text-token="mono-sm">PROCESSO TCE-2026-0418</span>
+                <span class="px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-sm" data-design-text-token="label-sm">Em Auditoria IES</span>
+              </div>
+              <h2 id="audit-process-title" class="font-headline text-headline-md text-on-navy" data-design-text-token="headline-md">
+                Lucas Ferreira Almeida • TechNova Soluções Digitais
+              </h2>
+              <p class="font-body text-body-md text-outline-variant" data-design-text-token="body-md">
+                Curso: Sistemas para Internet (3º Semestre • Noturno) • Vaga: Estágio em Desenvolvimento Web Front-End
+              </p>
+            </div>
+
+            <div class="flex items-center gap-sm px-md py-sm rounded bg-navy-container border border-outline shrink-0 self-start lg:self-center">
+              <span class="material-symbols-outlined text-success text-title-lg" aria-hidden="true">bolt</span>
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm text-outline-variant" data-design-text-token="label-sm">Conciliação Calculada</span>
+                <span class="font-mono text-mono-sm text-on-navy tabular-nums" data-design-text-token="mono-sm">100% Sem Choque Horário</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-xl flex flex-col gap-xl">
+
+            <!-- Comparação Lado a Lado: Grade Horária vs Expediente Proposto -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-stretch">
+
+              <!-- Esquerda: Grade Horária do Estudante (Blocos de Aula) -->
+              <div class="p-xl rounded-lg bg-surface border border-outline-variant flex flex-col gap-md">
+                <header class="flex items-center justify-between gap-sm pb-md border-b border-outline-variant">
+                  <div class="flex items-center gap-sm min-w-0">
+                    <span class="w-8 h-8 rounded bg-navy text-on-navy inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                      <span class="material-symbols-outlined text-title-md">school</span>
+                    </span>
+                    <h3 class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Grade Horária do Estudante (Blocos de Aula)</h3>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">16h/sem</span>
+                </header>
+
+                <ul class="flex flex-col gap-sm">
+                  <li class="p-md rounded bg-navy text-on-navy flex items-center justify-between gap-md">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Engenharia de Software</span>
+                    <span class="font-mono text-mono-sm text-outline-variant tabular-nums" data-design-text-token="mono-sm">Quinta • 10h–12h</span>
+                  </li>
+                  <li class="p-md rounded bg-navy text-on-navy flex items-center justify-between gap-md">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Banco de Dados</span>
+                    <span class="font-mono text-mono-sm text-outline-variant tabular-nums" data-design-text-token="mono-sm">Segunda • 19h–22h</span>
+                  </li>
+                  <li class="p-md rounded bg-navy text-on-navy flex items-center justify-between gap-md">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Redes de Computadores</span>
+                    <span class="font-mono text-mono-sm text-outline-variant tabular-nums" data-design-text-token="mono-sm">Terça • 19h–22h</span>
+                  </li>
+                  <li class="p-md rounded bg-navy text-on-navy flex items-center justify-between gap-md">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Desenvolvimento Web II</span>
+                    <span class="font-mono text-mono-sm text-outline-variant tabular-nums" data-design-text-token="mono-sm">Quarta • 19h–22h</span>
+                  </li>
+                  <li class="p-md rounded bg-navy text-on-navy flex items-center justify-between gap-md">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Estruturas de Dados</span>
+                    <span class="font-mono text-mono-sm text-outline-variant tabular-nums" data-design-text-token="mono-sm">Quinta • 19h–22h</span>
+                  </li>
+                  <li class="p-md rounded bg-navy text-on-navy flex items-center justify-between gap-md">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Gestão Ágil de Projetos</span>
+                    <span class="font-mono text-mono-sm text-outline-variant tabular-nums" data-design-text-token="mono-sm">Sexta • 19h–21h</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Direita: Expediente Proposto pela Empresa -->
+              <div class="p-xl rounded-lg bg-surface border border-outline-variant flex flex-col gap-md">
+                <header class="flex items-center justify-between gap-sm pb-md border-b border-outline-variant">
+                  <div class="flex items-center gap-sm min-w-0">
+                    <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                      <span class="material-symbols-outlined text-title-md">business_center</span>
+                    </span>
+                    <h3 class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Expediente Proposto pela Empresa</h3>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-success-container tabular-nums shrink-0" data-design-text-token="mono-sm">20h/sem • Híbrido</span>
+                </header>
+
+                <ul class="flex flex-col gap-sm">
+                  <li class="p-md rounded bg-success-container text-on-success-container border border-success flex items-center justify-between gap-md">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Segunda-feira (Presencial)</span>
+                    <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">08h–12h • Livre</span>
+                  </li>
+                  <li class="p-md rounded bg-success-container text-on-success-container border border-success flex items-center justify-between gap-md">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Terça-feira (Remoto)</span>
+                    <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">08h–12h • Livre</span>
+                  </li>
+                  <li class="p-md rounded bg-success-container text-on-success-container border border-success flex items-center justify-between gap-md">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Quarta-feira (Presencial)</span>
+                    <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">08h–12h • Livre</span>
+                  </li>
+                  <li class="p-md rounded bg-success-container text-on-success-container border border-success flex items-center justify-between gap-md">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Quinta-feira (Turno Tarde)</span>
+                    <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">13h–17h • Livre</span>
+                  </li>
+                  <li class="p-md rounded bg-success-container text-on-success-container border border-success flex items-center justify-between gap-md">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Sexta-feira (Remoto)</span>
+                    <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">08h–12h • Livre</span>
+                  </li>
+                </ul>
+
+                <div class="p-md rounded bg-primary-container text-on-primary-container flex items-center gap-sm mt-auto">
+                  <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">info</span>
+                  <span class="font-body text-body-md" data-design-text-token="body-md">
+                    Quinta-feira ajustada para o período da tarde (13h–17h), preservando a disciplina matutina de Engenharia de Software.
+                  </span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Checklist Automatizado de Regras de Negócio -->
+            <section aria-labelledby="checklist-title" class="p-xl rounded-lg bg-surface border border-outline-variant flex flex-col gap-md">
+              <h3 id="checklist-title" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+                Checklist Automatizado de Regras de Negócio (RN01–RN04)
+              </h3>
+              <ul class="grid grid-cols-1 md:grid-cols-3 gap-md">
+                <li class="p-md rounded bg-success-container text-on-success-container border border-success flex items-center gap-md">
+                  <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">check_circle</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Vínculo Acadêmico Ativo confirmado</span>
+                </li>
+                <li class="p-md rounded bg-success-container text-on-success-container border border-success flex items-center gap-md">
+                  <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">check_circle</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Ausência de choque horário entre aulas e estágio</span>
+                </li>
+                <li class="p-md rounded bg-success-container text-on-success-container border border-success flex items-center gap-md">
+                  <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">check_circle</span>
+                  <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Carga semanal (20h) dentro do limite regulamentar</span>
+                </li>
+              </ul>
+            </section>
+
+            <!-- Aviso de Resultado da Ação -->
+            <div id="audit-feedback" class="hidden p-md rounded bg-success-container text-on-success-container border border-success flex items-center gap-md" role="status">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">verified</span>
+              <span id="audit-feedback-text" class="font-label text-label-lg" data-design-text-token="label-lg"></span>
+            </div>
+
+            <!-- Botões de Ação no Rodapé -->
+            <footer class="pt-lg border-t border-outline-variant flex flex-col sm:flex-row sm:items-center sm:justify-end gap-md">
+              <button id="btn-return-adjustment" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full sm:w-auto inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_calendar</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Devolver para Ajuste de Horário</span>
+              </button>
+
+              <button id="btn-approve-tce" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full sm:w-auto inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-on-success-container text-on-primary shadow-sm hover:bg-on-success focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-success transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Homologar Termo de Compromisso (TCE)</span>
+              </button>
+            </footer>
+
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/CoordenadorEstagio.js" defer></script>
+
+</body></html>

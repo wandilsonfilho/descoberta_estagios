@@ -1,0 +1,396 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Empresa / Recrutador — TechNova Soluções Digitais — EstágioMatch</title>
+  <link rel="icon" type="image/svg+xml" href="../images/estagiomatch-logo.svg">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../tailwind.config.js"></script>
+  
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barra Lateral Institucional (Shell idêntico) -->
+    <aside id="app-sidebar" class="bg-navy text-on-navy w-full lg:w-72 lg:min-h-[1024px] shrink-0 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-navy-container" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="p-xl flex flex-col gap-2xl">
+        <div class="flex items-center justify-between gap-md">
+          <a href="index.html" aria-label="Voltar ao início do EstágioMatch" class="flex items-center gap-md rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">school</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-lg text-on-navy" data-design-text-token="title-lg">EstágioMatch</span>
+              <span class="font-label text-label-sm text-outline-variant" data-design-text-token="label-sm">Conciliação Acadêmica</span>
+              <span class="font-label text-label-sm text-outline-variant">Protótipo • dados não salvos</span>
+            </div>
+          </a>
+          <button id="mobile-nav-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Alternar menu de navegação" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-navy-container text-on-navy border border-outline hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+
+        <nav id="sidebar-nav" aria-label="Navegação da Empresa" class="hidden lg:flex flex-col gap-xs">
+          <a href="#painel-vagas" aria-current="page" class="flex items-center justify-between gap-sm px-md py-md rounded bg-primary text-on-primary transition-colors duration-state-change">
+            <span class="flex items-center gap-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">business_center</span>
+              <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Painel de Vagas</span>
+            </span>
+          </a>
+          <a href="#candidatos-ranqueados" class="flex items-center justify-between gap-sm px-md py-md rounded text-on-navy-container hover:bg-navy-container transition-colors duration-state-change">
+            <span class="flex items-center gap-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">leaderboard</span>
+              <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Candidatos Ranqueados</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[24px] h-6 px-sm rounded-full bg-primary text-on-primary tabular-nums shrink-0">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">18</span>
+            </span>
+          </a>
+          <a href="MinhaGradeHoraria.html" class="flex items-center justify-between gap-sm px-md py-md rounded text-on-navy-container hover:bg-navy-container transition-colors duration-state-change">
+            <span class="flex items-center gap-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">swap_horiz</span>
+              <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Visão do Estudante</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-md p-xl border-t border-navy-container">
+        <div class="p-md rounded-md bg-navy-container flex flex-col gap-xs">
+          <div class="flex items-center gap-xs text-success">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">handshake</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Empresa Concedente</span>
+          </div>
+          <span class="font-label text-label-md text-on-navy" data-design-text-token="label-md">TechNova Soluções</span>
+          <span class="font-mono text-mono-sm text-outline-variant tabular-nums" data-design-text-token="mono-sm">CNPJ 19.842.610/0001-55</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Área Principal -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Cabeçalho Superior com Seletor de Perfil -->
+      <header class="bg-surface-container-lowest border-b border-outline-variant px-lg lg:px-2xl py-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md sticky top-0 z-20">
+        <div class="flex items-center gap-sm">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Portal Corporativo</span>
+          <span class="text-outline" aria-hidden="true">/</span>
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Gestão de Vagas e Recrutamento</span>
+        </div>
+
+        <div class="flex items-center gap-sm flex-wrap" role="group" aria-label="Seletor de visão do sistema">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Visão:</span>
+          <div class="inline-flex items-center p-xs rounded bg-surface-container-low border border-outline-variant gap-xs">
+            <a href="MinhaGradeHoraria.html" class="px-md py-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Estudante</span>
+            </a>
+            <button type="button" data-role-btn="empresa" aria-pressed="true" class="px-md py-xs rounded-sm bg-navy text-on-navy font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Empresa</span>
+            </button>
+            <button type="button" data-role-btn="coordenador" aria-pressed="false" class="px-md py-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Coordenador IES</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div id="role-banner" class="hidden px-lg lg:px-2xl pt-lg">
+        <div role="alert" data-component-id="alert-info" data-component-type="alert" data-component-variant="info" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md p-md rounded bg-primary-container text-on-primary-container border border-primary">
+          <div class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">info</span>
+            <span id="role-banner-text" class="font-body text-body-md" data-design-text-token="body-md"></span>
+          </div>
+          <button id="role-banner-reset" type="button" class="px-md py-xs rounded bg-primary text-on-primary font-label text-label-md shrink-0 self-start sm:self-center">
+            <span data-design-text-token="label-md">Voltar à Visão Empresa</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Conteúdo Principal -->
+      <main id="painel-vagas" class="flex-1 p-lg lg:p-2xl max-w-7xl w-full mx-auto flex flex-col gap-xl">
+
+        <!-- Cabeçalho da Empresa -->
+        <section aria-labelledby="company-header-title" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-lg">
+          <div class="flex items-start sm:items-center gap-lg">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-lg bg-navy overflow-hidden shrink-0">
+              <img
+                id="company-logo"
+                src="../images/technova-logo.png"
+                alt="Logo da TechNova Soluções Digitais"
+                class="w-full h-full object-contain"
+              >
+            </div>
+            <div class="flex flex-col gap-xs min-w-0">
+              <div class="flex flex-wrap items-center gap-sm">
+                <h1 id="company-header-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">TechNova Soluções Digitais</h1>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Convênio Ativo com IES</span>
+                </span>
+                <span data-component-id="badge-primary" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-container text-on-primary-container shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">hub</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Política Híbrida Ativa</span>
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center gap-lg text-on-surface-variant">
+                <span class="inline-flex items-center gap-xs font-body text-body-md" data-design-text-token="body-md">
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">category</span>
+                  <span>Setor: <strong class="text-on-surface">Tecnologia e Desenvolvimento SaaS</strong></span>
+                </span>
+                <span class="inline-flex items-center gap-xs font-body text-body-md tabular-nums" data-design-text-token="body-md">
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">work</span>
+                  <span>Vagas abertas: <strong class="text-on-surface">3 oportunidades</strong></span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Grade Principal: Formulário Lateral + Tabela de Candidatos Ranqueados -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-xl items-start">
+
+          <!-- Formulário Lateral: Publicar Nova Vaga de Estágio -->
+          <section aria-labelledby="publish-job-title" class="xl:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-sm flex flex-col gap-lg">
+            <header class="flex items-center gap-md pb-md border-b border-outline-variant">
+              <span class="w-9 h-9 rounded bg-primary-container text-on-primary-container inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md">add_circle</span>
+              </span>
+              <div class="flex flex-col">
+                <h2 id="publish-job-title" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Publicar Nova Vaga de Estágio</h2>
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Validação automática de teto legal</span>
+              </div>
+            </header>
+
+            <form id="publish-job-form" class="flex flex-col gap-md">
+              <div class="flex flex-col gap-xs">
+                <label for="job-title" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Título da Vaga</label>
+                <input id="job-title" type="text" value="Estágio em Desenvolvimento Full-Stack" required class="rounded border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <label for="job-sector" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Setor</label>
+                <select id="job-sector" class="rounded border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+                  <option value="Engenharia de Software">Engenharia de Software</option>
+                  <option value="Dados e Analytics">Dados e Analytics</option>
+                  <option value="Design de Produto">Design de Produto (UX/UI)</option>
+                  <option value="Infraestrutura Cloud">Infraestrutura Cloud</option>
+                </select>
+              </div>
+
+              <!-- Carga Horária Semanal com Validação Visual de Teto Máximo 30h -->
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-sm">
+                  <label for="job-hours" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Carga Horária Semanal</label>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Máx. 30h/sem</span>
+                </div>
+                <div class="flex items-center gap-sm">
+                  <input id="job-hours" type="number" min="10" max="40" value="20" class="w-28 rounded border-outline-variant bg-surface text-on-surface font-mono text-mono-sm tabular-nums focus:border-primary focus:ring-primary">
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">horas/semana</span>
+                </div>
+                <!-- Barra visual e status de validação -->
+                <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden mt-xs">
+                  <div id="hours-bar" class="h-full w-2/3 bg-success rounded-full transition-colors duration-state-change"></div>
+                </div>
+                <div id="hours-feedback" class="flex items-center gap-xs text-on-success-container">
+                  <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
+                  <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">20h/sem — Compatível com o teto legal (máx. 30h)</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <div class="flex flex-col gap-xs">
+                  <label for="job-shift" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Turno da Vaga</label>
+                  <select id="job-shift" class="rounded border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+                    <option value="Manhã">Manhã (08h–12h)</option>
+                    <option value="Tarde">Tarde (13h–17h)</option>
+                    <option value="Noite">Noite (18h–22h)</option>
+                  </select>
+                </div>
+
+                <div class="flex flex-col gap-xs">
+                  <label for="job-modality" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Modalidade</label>
+                  <select id="job-modality" class="rounded border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+                    <option value="Híbrido" selected>Híbrido</option>
+                    <option value="Remoto">Remoto</option>
+                    <option value="Presencial">Presencial</option>
+                  </select>
+                </div>
+              </div>
+
+              <label class="flex items-center gap-md p-md rounded bg-surface border border-outline-variant cursor-pointer">
+                <input id="job-flexible" type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Aceita flexibilização de turno</span>
+              </label>
+
+              <div id="publish-toast" class="hidden p-md rounded bg-success-container text-on-success-container border border-success flex items-center gap-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Vaga publicada e enviada ao motor de match!</span>
+              </div>
+
+              <button id="publish-submit-btn" type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-primary text-on-primary shadow-sm hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">publish</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Publicar Vaga de Estágio</span>
+              </button>
+            </form>
+          </section>
+
+          <!-- Tabela de Candidatos Inscritos Ranqueados -->
+          <section id="candidatos-ranqueados" aria-labelledby="candidates-table-title" class="xl:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm overflow-hidden flex flex-col">
+            <div class="p-xl border-b border-outline-variant flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <h2 id="candidates-table-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Candidatos Ranqueados por Score de Conciliação</h2>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Vaga selecionada: <strong class="text-on-surface">Estágio em Desenvolvimento Web Front-End</strong> (20h/sem • Manhã • Híbrido)
+                </p>
+              </div>
+              <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-container text-on-primary-container shrink-0 self-start sm:self-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_graph</span>
+                <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">4 candidatos avaliados</span>
+              </span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full min-w-[960px] text-left border-collapse">
+                <thead>
+                  <tr class="bg-navy text-on-navy">
+                    <th scope="col" class="px-lg py-md font-label text-label-md" data-design-text-token="label-md">Candidato</th>
+                    <th scope="col" class="px-lg py-md font-label text-label-md" data-design-text-token="label-md">Curso e Semestre</th>
+                    <th scope="col" class="px-lg py-md font-label text-label-md" data-design-text-token="label-md">Janelas Livres</th>
+                    <th scope="col" class="px-lg py-md font-label text-label-md" data-design-text-token="label-md">Score Horário</th>
+                    <th scope="col" class="px-lg py-md font-label text-label-md text-right" data-design-text-token="label-md">Ação</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant">
+                  <!-- Candidato 1: 98% -->
+                  <tr class="hover:bg-surface transition-colors duration-state-change">
+                    <td class="px-lg py-lg">
+                      <div class="flex flex-col gap-xs">
+                        <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Lucas Ferreira Almeida</span>
+                        <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">RA 2025.10482-9</span>
+                      </div>
+                    </td>
+                    <td class="px-lg py-lg">
+                      <div class="flex flex-col gap-xs">
+                        <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Sistemas para Internet</span>
+                        <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">3º Semestre • Noturno</span>
+                      </div>
+                    </td>
+                    <td class="px-lg py-lg">
+                      <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">Seg–Sex Manhã (24h livres)</span>
+                    </td>
+                    <td class="px-lg py-lg">
+                      <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container tabular-nums">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                        <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">98%</span>
+                      </span>
+                    </td>
+                    <td class="px-lg py-lg text-right">
+                      <button type="button" data-select-candidate data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-primary text-on-primary shadow-sm hover:bg-on-primary-container transition-colors duration-state-change whitespace-nowrap">
+                        <span class="font-label text-label-md" data-design-text-token="label-md">Selecionar Candidato</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Candidato 2: 92% -->
+                  <tr class="hover:bg-surface transition-colors duration-state-change">
+                    <td class="px-lg py-lg">
+                      <div class="flex flex-col gap-xs">
+                        <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Mariana Costa Ribeiro</span>
+                        <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">RA 2024.08914-2</span>
+                      </div>
+                    </td>
+                    <td class="px-lg py-lg">
+                      <div class="flex flex-col gap-xs">
+                        <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Ciência da Computação</span>
+                        <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">5º Semestre • Noturno</span>
+                      </div>
+                    </td>
+                    <td class="px-lg py-lg">
+                      <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">Seg–Sex Manhã (20h livres)</span>
+                    </td>
+                    <td class="px-lg py-lg">
+                      <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container tabular-nums">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                        <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">92%</span>
+                      </span>
+                    </td>
+                    <td class="px-lg py-lg text-right">
+                      <button type="button" data-select-candidate data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-primary text-on-primary shadow-sm hover:bg-on-primary-container transition-colors duration-state-change whitespace-nowrap">
+                        <span class="font-label text-label-md" data-design-text-token="label-md">Selecionar Candidato</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Candidato 3: 85% -->
+                  <tr class="hover:bg-surface transition-colors duration-state-change">
+                    <td class="px-lg py-lg">
+                      <div class="flex flex-col gap-xs">
+                        <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Gabriel Henrique Souza</span>
+                        <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">RA 2024.11305-7</span>
+                      </div>
+                    </td>
+                    <td class="px-lg py-lg">
+                      <div class="flex flex-col gap-xs">
+                        <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Engenharia de Software</span>
+                        <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">4º Semestre • Noturno</span>
+                      </div>
+                    </td>
+                    <td class="px-lg py-lg">
+                      <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">Seg–Qui Manhã / Sex Tarde</span>
+                    </td>
+                    <td class="px-lg py-lg">
+                      <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-container text-on-primary-container tabular-nums">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                        <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">85%</span>
+                      </span>
+                    </td>
+                    <td class="px-lg py-lg text-right">
+                      <button type="button" data-select-candidate data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-primary text-on-primary shadow-sm hover:bg-on-primary-container transition-colors duration-state-change whitespace-nowrap">
+                        <span class="font-label text-label-md" data-design-text-token="label-md">Selecionar Candidato</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Candidato 4: 74% (Conflito parcial -> Sugerir Turno Alternativo) -->
+                  <tr class="hover:bg-surface transition-colors duration-state-change">
+                    <td class="px-lg py-lg">
+                      <div class="flex flex-col gap-xs">
+                        <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Beatriz Nogueira Dias</span>
+                        <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">RA 2025.22019-4</span>
+                      </div>
+                    </td>
+                    <td class="px-lg py-lg">
+                      <div class="flex flex-col gap-xs">
+                        <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Análise e Desenv. de Sistemas</span>
+                        <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2º Semestre • Matutino</span>
+                      </div>
+                    </td>
+                    <td class="px-lg py-lg">
+                      <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">Seg–Sex Tarde (20h livres)</span>
+                    </td>
+                    <td class="px-lg py-lg">
+                      <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-warning-container text-on-warning-container tabular-nums">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+                        <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">74%</span>
+                      </span>
+                    </td>
+                    <td class="px-lg py-lg text-right">
+                      <button type="button" data-suggest-shift data-component-id="button-warning" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-warning-container text-on-warning-container border border-warning hover:bg-warning hover:text-on-warning transition-colors duration-state-change whitespace-nowrap">
+                        <span class="font-label text-label-md" data-design-text-token="label-md">Sugerir Turno Alternativo</span>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/EmpresaRecrutador.js" defer></script>
+
+</body></html>

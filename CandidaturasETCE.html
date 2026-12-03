@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minhas Candidaturas e Termo de Compromisso (TCE) — EstágioMatch</title>
+  <link rel="icon" type="image/svg+xml" href="../images/estagiomatch-logo.svg">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../tailwind.config.js"></script>
+  
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barra Lateral Institucional (Shell idêntico) -->
+    <aside id="app-sidebar" class="bg-navy text-on-navy w-full lg:w-72 lg:min-h-[1024px] shrink-0 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-navy-container" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="p-xl flex flex-col gap-2xl">
+        <div class="flex items-center justify-between gap-md">
+          <a href="index.html" aria-label="Voltar ao início do EstágioMatch" class="flex items-center gap-md rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">school</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-lg text-on-navy" data-design-text-token="title-lg">EstágioMatch</span>
+              <span class="font-label text-label-sm text-outline-variant" data-design-text-token="label-sm">Conciliação Acadêmica</span>
+              <span class="font-label text-label-sm text-outline-variant">Protótipo • dados não salvos</span>
+            </div>
+          </a>
+          <button id="mobile-nav-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Alternar menu de navegação" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-navy-container text-on-navy border border-outline hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+
+        <nav id="sidebar-nav" aria-label="Navegação do Estudante" class="hidden lg:flex flex-col gap-xs">
+          <a href="MinhaGradeHoraria.html" class="flex items-center justify-between gap-sm px-md py-md rounded text-on-navy-container hover:bg-navy-container transition-colors duration-state-change">
+            <span class="flex items-center gap-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">calendar_month</span>
+              <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Minha Grade Horária</span>
+            </span>
+          </a>
+          <a href="DescobertaDeVagas.html" class="flex items-center justify-between gap-sm px-md py-md rounded text-on-navy-container hover:bg-navy-container transition-colors duration-state-change">
+            <span class="flex items-center gap-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">work_outline</span>
+              <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Descoberta de Vagas</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[24px] h-6 px-sm rounded-full bg-primary text-on-primary tabular-nums shrink-0">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">12</span>
+            </span>
+          </a>
+          <a href="CandidaturasETCE.html" aria-current="page" class="flex items-center justify-between gap-sm px-md py-md rounded bg-primary text-on-primary transition-colors duration-state-change">
+            <span class="flex items-center gap-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">description</span>
+              <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Candidaturas e TCE</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[24px] h-6 px-sm rounded-full bg-primary text-on-primary tabular-nums shrink-0 border border-on-primary">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">3</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-md p-xl border-t border-navy-container">
+        <div class="p-md rounded-md bg-navy-container flex flex-col gap-xs">
+          <div class="flex items-center gap-xs text-success">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">IES Conveniada</span>
+          </div>
+          <span class="font-label text-label-md text-on-navy" data-design-text-token="label-md">Centro Univ. Paulista</span>
+          <span class="font-mono text-mono-sm text-outline-variant tabular-nums" data-design-text-token="mono-sm">RA 2025.10482-9</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Área Principal -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <header class="bg-surface-container-lowest border-b border-outline-variant px-lg lg:px-2xl py-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md sticky top-0 z-20">
+        <div class="flex items-center gap-sm">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Portal Acadêmico</span>
+          <span class="text-outline" aria-hidden="true">/</span>
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Minhas Candidaturas e TCE</span>
+        </div>
+
+        <div class="flex items-center gap-sm flex-wrap" role="group" aria-label="Seletor de visão do sistema">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Visão:</span>
+          <div class="inline-flex items-center p-xs rounded bg-surface-container-low border border-outline-variant gap-xs">
+            <button type="button" data-role-btn="estudante" aria-pressed="true" class="px-md py-xs rounded-sm bg-navy text-on-navy font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Estudante</span>
+            </button>
+            <button type="button" data-role-btn="empresa" aria-pressed="false" class="px-md py-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Empresa</span>
+            </button>
+            <button type="button" data-role-btn="coordenador" aria-pressed="false" class="px-md py-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Coordenador IES</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div id="role-banner" class="hidden px-lg lg:px-2xl pt-lg">
+        <div role="alert" data-component-id="alert-info" data-component-type="alert" data-component-variant="info" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md p-md rounded bg-primary-container text-on-primary-container border border-primary">
+          <div class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">info</span>
+            <span id="role-banner-text" class="font-body text-body-md" data-design-text-token="body-md"></span>
+          </div>
+          <button id="role-banner-reset" type="button" class="px-md py-xs rounded bg-primary text-on-primary font-label text-label-md shrink-0 self-start sm:self-center">
+            <span data-design-text-token="label-md">Voltar à Visão Estudante</span>
+          </button>
+        </div>
+      </div>
+
+      <main class="flex-1 p-lg lg:p-2xl max-w-7xl w-full mx-auto flex flex-col gap-xl">
+
+        <div class="flex flex-col gap-xs">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Minhas Candidaturas e Termo de Compromisso (TCE)</h1>
+          <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">
+            Acompanhe o avanço dos processos seletivos e formalize seu vínculo de estágio com validação institucional da IES.
+          </p>
+        </div>
+
+        <!-- Lista de Candidaturas -->
+        <section aria-label="Lista de candidaturas" class="flex flex-col gap-lg">
+
+          <!-- Candidatura 1: TCE Homologado -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border-2 border-primary rounded-lg p-xl shadow-sm flex flex-col gap-lg">
+            <header class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Estágio em Desenvolvimento Web Front-End</h2>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Nexus EduTech • Enviada em 20/11/2026</p>
+              </div>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container shrink-0 self-start">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">TCE Homologado</span>
+              </span>
+            </header>
+
+            <div class="flex flex-col gap-sm">
+              <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-full w-full bg-success rounded-full"></div>
+              </div>
+              <ol class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-sm">
+                <li class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-title-md text-on-success-container" aria-hidden="true">check_circle</span>
+                  <span class="font-label text-label-md text-on-success-container" data-design-text-token="label-md">Candidatura Enviada</span>
+                </li>
+                <li class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-title-md text-on-success-container" aria-hidden="true">check_circle</span>
+                  <span class="font-label text-label-md text-on-success-container" data-design-text-token="label-md">Entrevista</span>
+                </li>
+                <li class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-title-md text-on-success-container" aria-hidden="true">check_circle</span>
+                  <span class="font-label text-label-md text-on-success-container" data-design-text-token="label-md">Validação IES</span>
+                </li>
+                <li class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-title-md text-on-success-container" aria-hidden="true">verified</span>
+                  <span class="font-label text-label-md text-on-success-container" data-design-text-token="label-md">TCE Homologado</span>
+                </li>
+              </ol>
+            </div>
+          </article>
+
+          <!-- Candidatura 2 e 3 lado a lado no desktop -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-lg items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-sm flex flex-col justify-between gap-lg h-full">
+              <header class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-md">
+                <div class="flex flex-col gap-xs">
+                  <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Estágio em Engenharia de Dados Júnior</h2>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">DataCampus Soluções • Enviada em 26/11/2026</p>
+                </div>
+                <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-container text-on-primary-container shrink-0 self-start">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Validação IES</span>
+                </span>
+              </header>
+
+              <div class="flex flex-col gap-sm">
+                <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                  <div class="h-full w-3/4 bg-primary rounded-full"></div>
+                </div>
+                <ol class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-xs">
+                  <li><span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Candidatura Enviada</span></li>
+                  <li><span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Entrevista</span></li>
+                  <li><span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Validação IES</span></li>
+                  <li><span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">TCE Homologado</span></li>
+                </ol>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-sm flex flex-col justify-between gap-lg h-full">
+              <header class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-md">
+                <div class="flex flex-col gap-xs">
+                  <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Estágio em QA e Automação de Testes</h2>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">FinBridge Pagamentos • Enviada em 30/11/2026</p>
+                </div>
+                <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-container-low text-on-surface-variant shrink-0 self-start">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Entrevista</span>
+                </span>
+              </header>
+
+              <div class="flex flex-col gap-sm">
+                <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                  <div class="h-full w-2/4 bg-primary rounded-full"></div>
+                </div>
+                <ol class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-xs">
+                  <li><span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Candidatura Enviada</span></li>
+                  <li><span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Entrevista</span></li>
+                  <li><span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Validação IES</span></li>
+                  <li><span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">TCE Homologado</span></li>
+                </ol>
+              </div>
+            </article>
+          </div>
+
+        </section>
+
+        <!-- Painel de Visualização do Termo de Compromisso de Estágio (TCE) -->
+        <section aria-labelledby="tce-panel-title" class="bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-navy text-on-navy p-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="font-mono text-mono-sm text-outline-variant tabular-nums" data-design-text-token="mono-sm">PROTOCOLO TCE-2026-0418</span>
+              <h2 id="tce-panel-title" class="font-headline text-headline-md text-on-navy" data-design-text-token="headline-md">Termo de Compromisso de Estágio (TCE)</h2>
+            </div>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container shrink-0 self-start sm:self-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Homologado pela IES</span>
+            </span>
+          </div>
+
+          <div class="p-xl flex flex-col gap-lg">
+            <dl class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+              <div class="p-md rounded bg-surface border border-outline-variant flex flex-col gap-xs">
+                <dt class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Empresa Concedente</dt>
+                <dd class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Nexus EduTech Tecnologia Educacional Ltda.</dd>
+                <dd class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">CNPJ 28.491.302/0001-14</dd>
+              </div>
+
+              <div class="p-md rounded bg-surface border border-outline-variant flex flex-col gap-xs">
+                <dt class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Data de Início e Fim</dt>
+                <dd class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">01/02/2027 a 31/01/2028</dd>
+                <dd class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Vigência inicial de 12 meses</dd>
+              </div>
+
+              <div class="p-md rounded bg-surface border border-outline-variant flex flex-col gap-xs">
+                <dt class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Jornada Acordada</dt>
+                <dd class="font-title text-title-md text-on-surface text-balance tabular-nums" data-design-text-token="title-md">20h semanais - compatível com teto legal</dd>
+                <dd class="font-body text-body-md text-on-success-container" data-design-text-token="body-md">Manhã (08h às 12h) • Modalidade Híbrida</dd>
+              </div>
+            </dl>
+
+            <div role="alert" data-component-id="alert-success" data-component-type="alert" data-component-variant="success" class="flex items-start gap-md p-md rounded bg-success-container text-on-success-container border border-success">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">check_circle</span>
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Conformidade Pedagógica e Horária Validada</span>
+                <span class="font-body text-body-md" data-design-text-token="body-md">
+                  Coordenadoria de Estágios (Sistemas para Internet) atestou ausência de sobreposição com o 3º Semestre Noturno.
+                </span>
+              </div>
+            </div>
+
+            <div class="pt-md border-t border-outline-variant flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
+              <div class="flex flex-col gap-xs min-w-0">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Estudante: Lucas Ferreira Almeida</span>
+                <span id="signature-status" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Aguardando assinatura digital do estudante</span>
+              </div>
+
+              <button id="sign-tce-btn" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full sm:w-auto inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-primary text-on-primary shadow-sm hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">draw</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Assinar Digitalmente TCE</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/CandidaturasETCE.js" defer></script>
+
+</body></html>

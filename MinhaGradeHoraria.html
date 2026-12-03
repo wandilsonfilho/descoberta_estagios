@@ -1,0 +1,383 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha Grade Horária e Disponibilidade — EstágioMatch</title>
+  <link rel="icon" type="image/svg+xml" href="../images/estagiomatch-logo.svg">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../tailwind.config.js"></script>
+  
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barra Lateral Institucional -->
+    <aside id="app-sidebar" class="bg-navy text-on-navy w-full lg:w-72 lg:min-h-[1024px] shrink-0 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-navy-container" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="p-xl flex flex-col gap-2xl">
+        <div class="flex items-center justify-between gap-md">
+          <a href="index.html" aria-label="Voltar ao início do EstágioMatch" class="flex items-center gap-md rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">school</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-lg text-on-navy" data-design-text-token="title-lg">EstágioMatch</span>
+              <span class="font-label text-label-sm text-outline-variant" data-design-text-token="label-sm">Conciliação Acadêmica</span>
+              <span class="font-label text-label-sm text-outline-variant">Protótipo • dados não salvos</span>
+            </div>
+          </a>
+          <button id="mobile-nav-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Alternar menu de navegação" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-navy-container text-on-navy border border-outline hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+
+        <nav id="sidebar-nav" aria-label="Navegação do Estudante" class="hidden lg:flex flex-col gap-xs">
+          <a href="MinhaGradeHoraria.html" aria-current="page" class="flex items-center justify-between gap-sm px-md py-md rounded bg-primary text-on-primary transition-colors duration-state-change">
+            <span class="flex items-center gap-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">calendar_month</span>
+              <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Minha Grade Horária</span>
+            </span>
+          </a>
+          <a href="DescobertaDeVagas.html" class="flex items-center justify-between gap-sm px-md py-md rounded text-on-navy-container hover:bg-navy-container transition-colors duration-state-change">
+            <span class="flex items-center gap-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">work_outline</span>
+              <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Descoberta de Vagas</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[24px] h-6 px-sm rounded-full bg-primary text-on-primary tabular-nums shrink-0">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">12</span>
+            </span>
+          </a>
+          <a href="CandidaturasETCE.html" class="flex items-center justify-between gap-sm px-md py-md rounded text-on-navy-container hover:bg-navy-container transition-colors duration-state-change">
+            <span class="flex items-center gap-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">description</span>
+              <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Candidaturas e TCE</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[24px] h-6 px-sm rounded-full bg-primary text-on-primary tabular-nums shrink-0">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">3</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-md p-xl border-t border-navy-container">
+        <div class="p-md rounded-md bg-navy-container flex flex-col gap-xs">
+          <div class="flex items-center gap-xs text-success">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">IES Conveniada</span>
+          </div>
+          <span class="font-label text-label-md text-on-navy" data-design-text-token="label-md">Centro Univ. Paulista</span>
+          <span class="font-mono text-mono-sm text-outline-variant tabular-nums" data-design-text-token="mono-sm">RA 2025.10482-9</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Área Principal -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Cabeçalho Superior com Seletor de Perfil -->
+      <header class="bg-surface-container-lowest border-b border-outline-variant px-lg lg:px-2xl py-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md sticky top-0 z-20">
+        <div class="flex items-center gap-sm">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Portal Acadêmico</span>
+          <span class="text-outline" aria-hidden="true">/</span>
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Minha Grade Horária e Disponibilidade</span>
+        </div>
+
+        <div class="flex items-center gap-sm flex-wrap" role="group" aria-label="Seletor de visão do sistema">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Visão:</span>
+          <div class="inline-flex items-center p-xs rounded bg-surface-container-low border border-outline-variant gap-xs">
+            <button type="button" data-role-btn="estudante" aria-pressed="true" class="px-md py-xs rounded-sm bg-navy text-on-navy font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Estudante</span>
+            </button>
+            <button type="button" data-role-btn="empresa" aria-pressed="false" class="px-md py-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Empresa</span>
+            </button>
+            <button type="button" data-role-btn="coordenador" aria-pressed="false" class="px-md py-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Coordenador IES</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div id="role-banner" class="hidden px-lg lg:px-2xl pt-lg">
+        <div role="alert" data-component-id="alert-info" data-component-type="alert" data-component-variant="info" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md p-md rounded bg-primary-container text-on-primary-container border border-primary">
+          <div class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">info</span>
+            <span id="role-banner-text" class="font-body text-body-md" data-design-text-token="body-md"></span>
+          </div>
+          <button id="role-banner-reset" type="button" class="px-md py-xs rounded bg-primary text-on-primary font-label text-label-md shrink-0 self-start sm:self-center">
+            <span data-design-text-token="label-md">Voltar à Visão Estudante</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Conteúdo Principal -->
+      <main class="flex-1 p-lg lg:p-2xl max-w-7xl w-full mx-auto flex flex-col gap-xl">
+
+        <!-- Cabeçalho com Dados do Estudante -->
+        <section aria-labelledby="student-header-title" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-sm flex flex-col xl:flex-row xl:items-center xl:justify-between gap-lg">
+          <div class="flex items-start sm:items-center gap-lg">
+            <div id="student-avatar" class="w-16 h-16 rounded-full overflow-hidden border-2 border-outline-variant shrink-0">
+              <img src="../images/lucas-ferreira-almeida.png" alt="Foto de Lucas Ferreira Almeida" class="h-full w-full object-cover object-top">
+            </div>
+            <div class="flex flex-col gap-xs min-w-0">
+              <div class="flex flex-wrap items-center gap-md">
+                <h1 id="student-header-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Lucas Ferreira Almeida</h1>
+                <span data-component-id="badge-primary" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Vínculo Acadêmico Ativo</span>
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center gap-lg text-on-surface-variant">
+                <span class="inline-flex items-center gap-xs font-body text-body-md" data-design-text-token="body-md">
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">menu_book</span>
+                  <span>Curso: <strong class="text-on-surface">Sistemas para Internet</strong></span>
+                </span>
+                <span class="inline-flex items-center gap-xs font-body text-body-md tabular-nums" data-design-text-token="body-md">
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">layers</span>
+                  <span>Semestre atual: <strong class="text-on-surface">3º Semestre</strong></span>
+                </span>
+                <span class="inline-flex items-center gap-xs font-body text-body-md" data-design-text-token="body-md">
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">nights_stay</span>
+                  <span>Turno predominante: <strong class="text-on-surface">Noturno</strong></span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-md shrink-0">
+            <a href="DescobertaDeVagas.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full sm:w-auto inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-primary text-on-primary shadow-sm hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">search_check</span>
+              <span class="font-label text-label-lg text-center" data-design-text-token="label-lg">Salvar Grade e Buscar Vagas Compatíveis</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Cards de Resumo no Topo -->
+        <section aria-label="Resumo de disponibilidade semanal" class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-sm flex flex-col justify-between gap-md h-full">
+            <header class="flex items-center justify-between gap-md">
+              <h2 class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Horas Ocupadas em Aula</h2>
+              <span class="w-9 h-9 rounded bg-navy text-on-navy inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md">schedule</span>
+              </span>
+            </header>
+            <div class="flex items-center gap-sm flex-wrap">
+              <span id="occupied-hours" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">16h/sem</span>
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">6 disciplinas obrigatórias</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-sm flex flex-col justify-between gap-md h-full">
+            <header class="flex items-center justify-between gap-md">
+              <h2 class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Janelas Livres Disponíveis</h2>
+              <span class="w-9 h-9 rounded bg-success-container text-on-success-container inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md">event_available</span>
+              </span>
+            </header>
+            <div class="flex items-center gap-sm flex-wrap">
+              <span id="free-hours" class="font-headline text-headline-lg text-on-success-container tabular-nums" data-design-text-token="headline-lg">24h/sem</span>
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Aptas para estágio 20h</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-sm flex flex-col justify-between gap-md h-full">
+            <header class="flex items-center justify-between gap-md">
+              <h2 class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Preferência de Conciliação</h2>
+              <span class="w-9 h-9 rounded bg-primary-container text-on-primary-container inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md">tune</span>
+              </span>
+            </header>
+            <div data-component-id="toggle-label-on" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between gap-md">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Priorizar Vagas Remotas ou Turno Flexível</span>
+              <button id="flex-priority-switch" type="button" role="switch" aria-checked="true" aria-label="Priorizar Vagas Remotas ou Turno Flexível" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span class="pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-surface-container-lowest shadow-sm transition-transform duration-state-change"></span>
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <!-- Grade Semanal Interativa -->
+        <section aria-labelledby="schedule-grid-title" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-sm flex flex-col gap-lg">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <h2 id="schedule-grid-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Grade Semanal de Aulas e Janelas de Estágio</h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Clique em qualquer bloco livre para alternar disponibilidade. O motor de conciliação verifica choques antes de recomendar vagas.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-lg">
+              <div class="flex items-center gap-xs">
+                <span class="w-4 h-4 rounded-sm bg-navy inline-block" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Disciplina Ocupada</span>
+              </div>
+              <div class="flex items-center gap-xs">
+                <span class="w-4 h-4 rounded-sm bg-success-container border border-success inline-block" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Janela Livre para Estágio</span>
+              </div>
+              <div class="flex items-center gap-xs">
+                <span class="w-4 h-4 rounded-sm bg-surface-container-low border border-outline-variant inline-block" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Indisponível / Estudo</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[1180px] border-separate border-spacing-sm text-left">
+              <thead>
+                <tr>
+                  <th scope="col" class="w-32 px-md py-sm rounded bg-navy text-on-navy font-label text-label-md" data-design-text-token="label-md">Turno / Horário</th>
+                  <th scope="col" class="px-md py-sm rounded bg-navy text-on-navy font-label text-label-md text-center" data-design-text-token="label-md">Segunda</th>
+                  <th scope="col" class="px-md py-sm rounded bg-navy text-on-navy font-label text-label-md text-center" data-design-text-token="label-md">Terça</th>
+                  <th scope="col" class="px-md py-sm rounded bg-navy text-on-navy font-label text-label-md text-center" data-design-text-token="label-md">Quarta</th>
+                  <th scope="col" class="px-md py-sm rounded bg-navy text-on-navy font-label text-label-md text-center" data-design-text-token="label-md">Quinta</th>
+                  <th scope="col" class="px-md py-sm rounded bg-navy text-on-navy font-label text-label-md text-center" data-design-text-token="label-md">Sexta</th>
+                  <th scope="col" class="px-md py-sm rounded bg-navy text-on-navy font-label text-label-md text-center" data-design-text-token="label-md">Sábado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" class="px-md py-lg rounded bg-surface-container-low border border-outline-variant align-middle">
+                    <div class="flex flex-col gap-xs">
+                      <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Manhã</span>
+                      <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">08h às 12h</span>
+                    </div>
+                  </th>
+                  <td class="align-stretch">
+                    <button type="button" data-slot-toggle="free" class="w-full h-full min-h-[84px] p-md rounded bg-success-container text-on-success-container border border-success hover:shadow-sm transition-shadow duration-state-change text-left flex flex-col justify-between gap-xs">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Janela Livre para Estágio</span>
+                      <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">4h disponíveis</span>
+                    </button>
+                  </td>
+                  <td class="align-stretch">
+                    <button type="button" data-slot-toggle="free" class="w-full h-full min-h-[84px] p-md rounded bg-success-container text-on-success-container border border-success hover:shadow-sm transition-shadow duration-state-change text-left flex flex-col justify-between gap-xs">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Janela Livre para Estágio</span>
+                      <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">4h disponíveis</span>
+                    </button>
+                  </td>
+                  <td class="align-stretch">
+                    <button type="button" data-slot-toggle="free" class="w-full h-full min-h-[84px] p-md rounded bg-success-container text-on-success-container border border-success hover:shadow-sm transition-shadow duration-state-change text-left flex flex-col justify-between gap-xs">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Janela Livre para Estágio</span>
+                      <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">4h disponíveis</span>
+                    </button>
+                  </td>
+                  <td class="align-stretch">
+                    <div class="w-full h-full min-h-[84px] p-md rounded bg-navy text-on-navy flex flex-col justify-between gap-xs">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Engenharia de Software</span>
+                      <span class="font-mono text-mono-sm text-outline-variant tabular-nums" data-design-text-token="mono-sm">10h–12h • Sala B204</span>
+                    </div>
+                  </td>
+                  <td class="align-stretch">
+                    <button type="button" data-slot-toggle="free" class="w-full h-full min-h-[84px] p-md rounded bg-success-container text-on-success-container border border-success hover:shadow-sm transition-shadow duration-state-change text-left flex flex-col justify-between gap-xs">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Janela Livre para Estágio</span>
+                      <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">4h disponíveis</span>
+                    </button>
+                  </td>
+                  <td class="align-stretch">
+                    <div class="w-full h-full min-h-[84px] p-md rounded bg-surface-container-low text-on-surface-variant border border-outline-variant flex flex-col justify-between gap-xs">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Estudo Extraclasse</span>
+                      <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">Reservado</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <th scope="row" class="px-md py-lg rounded bg-surface-container-low border border-outline-variant align-middle">
+                    <div class="flex flex-col gap-xs">
+                      <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Tarde</span>
+                      <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">13h às 17h</span>
+                    </div>
+                  </th>
+                  <td class="align-stretch">
+                    <button type="button" data-slot-toggle="free" class="w-full h-full min-h-[84px] p-md rounded bg-success-container text-on-success-container border border-success hover:shadow-sm transition-shadow duration-state-change text-left flex flex-col justify-between gap-xs">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Janela Livre para Estágio</span>
+                      <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">4h disponíveis</span>
+                    </button>
+                  </td>
+                  <td class="align-stretch">
+                    <div class="w-full h-full min-h-[84px] p-md rounded bg-surface-container-low text-on-surface-variant border border-outline-variant flex flex-col justify-between gap-xs">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Monitoria / Pesquisa</span>
+                      <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">14h–16h</span>
+                    </div>
+                  </td>
+                  <td class="align-stretch">
+                    <button type="button" data-slot-toggle="free" class="w-full h-full min-h-[84px] p-md rounded bg-success-container text-on-success-container border border-success hover:shadow-sm transition-shadow duration-state-change text-left flex flex-col justify-between gap-xs">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Janela Livre para Estágio</span>
+                      <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">4h disponíveis</span>
+                    </button>
+                  </td>
+                  <td class="align-stretch">
+                    <div class="w-full h-full min-h-[84px] p-md rounded bg-surface-container-low text-on-surface-variant border border-outline-variant flex flex-col justify-between gap-xs">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Projeto Integrador</span>
+                      <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">15h–17h</span>
+                    </div>
+                  </td>
+                  <td class="align-stretch">
+                    <div class="w-full h-full min-h-[84px] p-md rounded bg-surface-container-low text-on-surface-variant border border-outline-variant flex flex-col justify-between gap-xs">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Estudo Extraclasse</span>
+                      <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">Reservado</span>
+                    </div>
+                  </td>
+                  <td class="align-stretch">
+                    <div class="w-full h-full min-h-[84px] p-md rounded bg-surface-container-low text-on-surface-variant border border-outline-variant flex flex-col justify-between gap-xs">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Indisponível</span>
+                      <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">Fim de semana</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <th scope="row" class="px-md py-lg rounded bg-surface-container-low border border-outline-variant align-middle">
+                    <div class="flex flex-col gap-xs">
+                      <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Noite</span>
+                      <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">19h às 22h30</span>
+                    </div>
+                  </th>
+                  <td class="align-stretch">
+                    <div class="w-full h-full min-h-[84px] p-md rounded bg-navy text-on-navy flex flex-col justify-between gap-xs">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Banco de Dados</span>
+                      <span class="font-mono text-mono-sm text-outline-variant tabular-nums" data-design-text-token="mono-sm">19h–22h • Lab 03</span>
+                    </div>
+                  </td>
+                  <td class="align-stretch">
+                    <div class="w-full h-full min-h-[84px] p-md rounded bg-navy text-on-navy flex flex-col justify-between gap-xs">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Redes de Computadores</span>
+                      <span class="font-mono text-mono-sm text-outline-variant tabular-nums" data-design-text-token="mono-sm">19h–22h • Sala A105</span>
+                    </div>
+                  </td>
+                  <td class="align-stretch">
+                    <div class="w-full h-full min-h-[84px] p-md rounded bg-navy text-on-navy flex flex-col justify-between gap-xs">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Desenvolvimento Web II</span>
+                      <span class="font-mono text-mono-sm text-outline-variant tabular-nums" data-design-text-token="mono-sm">19h–22h • Lab 01</span>
+                    </div>
+                  </td>
+                  <td class="align-stretch">
+                    <div class="w-full h-full min-h-[84px] p-md rounded bg-navy text-on-navy flex flex-col justify-between gap-xs">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Estruturas de Dados</span>
+                      <span class="font-mono text-mono-sm text-outline-variant tabular-nums" data-design-text-token="mono-sm">19h–22h • Sala A108</span>
+                    </div>
+                  </td>
+                  <td class="align-stretch">
+                    <div class="w-full h-full min-h-[84px] p-md rounded bg-navy text-on-navy flex flex-col justify-between gap-xs">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Gestão Ágil de Projetos</span>
+                      <span class="font-mono text-mono-sm text-outline-variant tabular-nums" data-design-text-token="mono-sm">19h–21h • Sala B201</span>
+                    </div>
+                  </td>
+                  <td class="align-stretch">
+                    <div class="w-full h-full min-h-[84px] p-md rounded bg-surface-container-low text-on-surface-variant border border-outline-variant flex flex-col justify-between gap-xs">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Sem Aula</span>
+                      <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">Livre</span>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/MinhaGradeHoraria.js" defer></script>
+
+</body></html>
