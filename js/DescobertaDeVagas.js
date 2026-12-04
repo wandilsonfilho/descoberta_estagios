@@ -4,6 +4,7 @@
   const DEFAULT_API_URL = 'https://estagios-api.onrender.com';
   const PAGE_SIZE = 20;
   const REQUEST_TIMEOUT_MS = 60000;
+  const PROFILE_STORAGE_KEY = 'estagiomatch.studentProfile';
 
   const query = new URLSearchParams(window.location.search);
   const configuredApi = query.get('api')
@@ -73,7 +74,21 @@
     more: document.getElementById('jobs-more'),
     visibleCount: document.getElementById('visible-count'),
     navJobsCount: document.getElementById('nav-jobs-count'),
+    profileBanner: document.getElementById('profile-banner'),
+    profileBannerText: document.getElementById('profile-banner-text'),
+    allJobsLink: document.getElementById('all-jobs-link'),
+    heading: document.getElementById('jobs-heading'),
+    description: document.getElementById('jobs-description'),
   };
+
+  let savedProfile = null;
+  try {
+    savedProfile = JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY) || 'null');
+  } catch (error) {
+    console.warn('[EstágioMatch] Não foi possível ler o perfil salvo.', error);
+  }
+
+  const profileMode = query.get('perfil') === '1' && Boolean(savedProfile);
 
   const state = {
     page: 1,
@@ -85,6 +100,42 @@
   };
 
   let searchTimer = null;
+
+  function allJobsUrl() {
+    const url = new URL('DescobertaDeVagas.html', window.location.href);
+    if (query.has('api')) url.searchParams.set('api', query.get('api'));
+    return url.href;
+  }
+
+  if (profileMode) {
+    if (els.areaSelect && savedProfile.area) {
+      els.areaSelect.value = savedProfile.area;
+    }
+
+    if (els.modalitySelect && savedProfile.prioritizeRemote) {
+      els.modalitySelect.value = 'remoto';
+    }
+
+    const student = savedProfile.name || 'seu perfil';
+    const course = savedProfile.course || 'curso não informado';
+    const remoteText = savedProfile.prioritizeRemote
+      ? 'com preferência por vagas remotas'
+      : 'sem filtro fixo de modalidade';
+
+    if (els.profileBanner && els.profileBannerText) {
+      els.profileBannerText.textContent = `Resultados filtrados pelo perfil de ${student}: ${course} (${areaLabel(savedProfile.area || 'nao_informado')}) ${remoteText}.`;
+      els.profileBanner.classList.remove('hidden');
+    }
+
+    if (els.heading) els.heading.textContent = 'Vagas compatíveis com seu perfil';
+    if (els.description) {
+      els.description.textContent = 'Área do curso e preferência de modalidade aplicadas automaticamente. Você pode ajustar os filtros abaixo.';
+    }
+  }
+
+  if (els.allJobsLink) {
+    els.allJobsLink.href = allJobsUrl();
+  }
 
   if (els.mobileToggle && els.sidebarNav) {
     els.mobileToggle.addEventListener('click', () => {
@@ -471,6 +522,11 @@
   els.modalitySelect?.addEventListener('change', () => loadJobs({ page: 1 }));
 
   els.clearButton?.addEventListener('click', () => {
+    if (profileMode) {
+      window.location.href = allJobsUrl();
+      return;
+    }
+
     if (els.searchInput) els.searchInput.value = '';
     if (els.areaSelect) els.areaSelect.value = 'todas';
     if (els.modalitySelect) els.modalitySelect.value = 'todas';
@@ -525,6 +581,8 @@
 
   roleReset?.addEventListener('click', () => setRole('estudante'));
 
-  console.info(`[EstágioMatch] Carregando vagas de ${API_BASE_URL}/vagas`);
+  console.info(
+    `[EstágioMatch] Carregando vagas de ${API_BASE_URL}/vagas${profileMode ? ' (perfil ativo)' : ''}`,
+  );
   loadJobs({ page: 1 });
 })();

@@ -1,4 +1,5 @@
 (function () {
+      const PROFILE_STORAGE_KEY = 'estagiomatch.studentProfile';
       const mobileToggle = document.getElementById('mobile-nav-toggle');
       const sidebarNav = document.getElementById('sidebar-nav');
       if (mobileToggle && sidebarNav) {
@@ -9,27 +10,100 @@
       }
 
       const flexSwitch = document.getElementById('flex-priority-switch');
+      const profileButton = document.getElementById('discover-compatible-jobs');
+
+      function setRemotePreference(isEnabled) {
+        if (!flexSwitch) return;
+
+        flexSwitch.setAttribute('aria-checked', String(isEnabled));
+        const thumb = flexSwitch.querySelector('span');
+
+        if (isEnabled) {
+          flexSwitch.classList.remove('bg-surface-container');
+          flexSwitch.classList.add('bg-primary');
+          thumb?.classList.remove('translate-x-0');
+          thumb?.classList.add('translate-x-5');
+        } else {
+          flexSwitch.classList.remove('bg-primary');
+          flexSwitch.classList.add('bg-surface-container');
+          thumb?.classList.remove('translate-x-5');
+          thumb?.classList.add('translate-x-0');
+        }
+      }
+
+      try {
+        const savedProfile = JSON.parse(
+          localStorage.getItem(PROFILE_STORAGE_KEY) || 'null',
+        );
+        if (savedProfile && typeof savedProfile.prioritizeRemote === 'boolean') {
+          setRemotePreference(savedProfile.prioritizeRemote);
+        }
+      } catch (error) {
+        console.warn('[EstágioMatch] Não foi possível ler o perfil salvo.', error);
+      }
+
       if (flexSwitch) {
         flexSwitch.addEventListener('click', () => {
           const isChecked = flexSwitch.getAttribute('aria-checked') === 'true';
-          const next = !isChecked;
-          flexSwitch.setAttribute('aria-checked', String(next));
-          const thumb = flexSwitch.querySelector('span');
-          if (next) {
-            flexSwitch.classList.remove('bg-surface-container');
-            flexSwitch.classList.add('bg-primary');
-            if (thumb) {
-              thumb.classList.remove('translate-x-0');
-              thumb.classList.add('translate-x-5');
-            }
-          } else {
-            flexSwitch.classList.remove('bg-primary');
-            flexSwitch.classList.add('bg-surface-container');
-            if (thumb) {
-              thumb.classList.remove('translate-x-5');
-              thumb.classList.add('translate-x-0');
-            }
+          setRemotePreference(!isChecked);
+        });
+      }
+
+      function courseArea(course) {
+        const normalized = String(course || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase();
+
+        if (normalized.includes('sistemas para internet')
+          || normalized.includes('tecnologia')
+          || normalized.includes('computacao')
+          || normalized.includes('informatica')) {
+          return 'tecnologia';
+        }
+
+        if (normalized.includes('administr')) return 'administracao';
+        if (normalized.includes('marketing') || normalized.includes('publicidade')) return 'marketing';
+        if (normalized.includes('direito')) return 'direito';
+        if (normalized.includes('engenharia')) return 'engenharia';
+        if (normalized.includes('saude') || normalized.includes('enfermagem')) return 'saude';
+        if (normalized.includes('educacao') || normalized.includes('pedagogia')) return 'educacao';
+        return 'nao_informado';
+      }
+
+      if (profileButton) {
+        profileButton.addEventListener('click', (event) => {
+          event.preventDefault();
+
+          const course = document.getElementById('student-course')?.textContent.trim() || '';
+          const semester = document.getElementById('student-semester')?.textContent.trim() || '';
+          const shift = document.getElementById('student-shift')?.textContent.trim() || '';
+          const freeHours = document.getElementById('free-hours')?.textContent.trim() || '';
+          const profile = {
+            name: document.getElementById('student-header-title')?.textContent.trim() || 'Estudante',
+            course,
+            area: courseArea(course),
+            semester,
+            shift,
+            freeHours,
+            prioritizeRemote: flexSwitch?.getAttribute('aria-checked') === 'true',
+            updatedAt: new Date().toISOString(),
+          };
+
+          try {
+            localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
+          } catch (error) {
+            console.error('[EstágioMatch] Não foi possível salvar o perfil.', error);
+            window.alert('Não foi possível salvar o perfil neste navegador. Verifique as configurações de armazenamento.');
+            return;
           }
+
+          const destination = new URL(profileButton.href, window.location.href);
+          const currentQuery = new URLSearchParams(window.location.search);
+          if (currentQuery.has('api')) {
+            destination.searchParams.set('api', currentQuery.get('api'));
+          }
+          window.location.href = destination.href;
         });
       }
 

@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="pt-BR"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vagas de Estágio em João Pessoa — EstágioMatch</title>
-  <meta name="description" content="Vagas de estágio em João Pessoa/PB carregadas do banco de dados da API.">
+  <title>Vagas de Estágio no Brasil — EstágioMatch</title>
+  <meta name="description" content="Vagas de estágio presenciais e híbridas em João Pessoa/PB e remotas de todo o Brasil, carregadas do banco de dados da API.">
   <meta name="estagios-api-url" content="https://estagios-api.onrender.com">
   <link rel="icon" type="image/svg+xml" href="../images/estagiomatch-logo.svg">
   <link rel="stylesheet" href="../styles.css">
@@ -24,7 +24,7 @@
             <div class="flex flex-col">
               <span class="font-headline text-title-lg text-on-navy" data-design-text-token="title-lg">EstágioMatch</span>
               <span class="font-label text-label-sm text-outline-variant" data-design-text-token="label-sm">Conciliação Acadêmica</span>
-              <span class="font-label text-label-sm text-outline-variant">Dados da API • João Pessoa</span>
+              <span class="font-label text-label-sm text-outline-variant">Dados da API • Brasil (remotas) e João Pessoa/PB</span>
             </div>
           </a>
           <button id="mobile-nav-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Alternar menu de navegação" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-navy-container text-on-navy border border-outline hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change">
@@ -110,13 +110,23 @@
         </div>
       </div>
 
+      <div id="profile-banner" class="hidden px-lg lg:px-2xl pt-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md p-md rounded bg-success-container text-on-success-container border border-success" role="status" aria-live="polite">
+          <div class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">person_check</span>
+            <span id="profile-banner-text" class="font-body text-body-md"></span>
+          </div>
+          <a id="all-jobs-link" href="DescobertaDeVagas.html" class="px-md py-xs rounded bg-primary text-on-primary font-label text-label-md shrink-0 text-center">Ver todas as vagas</a>
+        </div>
+      </div>
+
       <main class="flex-1 p-lg lg:p-2xl max-w-7xl w-full mx-auto flex flex-col gap-xl">
 
         <section class="flex flex-col md:flex-row md:items-end md:justify-between gap-md">
           <div class="flex flex-col gap-xs">
-            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Vagas de Estágio em João Pessoa</h1>
-            <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">
-              Oportunidades salvas no banco de dados da API, com filtros por área, modalidade e palavra-chave.
+            <h1 id="jobs-heading" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Vagas de Estágio no Brasil</h1>
+            <p id="jobs-description" class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">
+              Vagas remotas de todo o Brasil e vagas presenciais ou híbridas em João Pessoa/PB, carregadas do banco de dados.
             </p>
           </div>
           <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container shrink-0 self-start md:self-end">
@@ -162,7 +172,7 @@
 
           <div class="pt-md border-t border-outline-variant flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
             <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
-              Dados carregados de <code class="font-mono text-mono-sm">GET /vagas</code> — somente vagas de João Pessoa/PB.
+              Dados carregados de <code class="font-mono text-mono-sm">GET /vagas</code> — remotas em todo o Brasil; demais modalidades em João Pessoa/PB.
             </span>
             <div class="flex flex-wrap gap-sm">
               <button id="filter-refresh" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change shrink-0">
