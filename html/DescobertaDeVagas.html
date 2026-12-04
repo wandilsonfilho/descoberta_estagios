@@ -1,7 +1,9 @@
 <!DOCTYPE html><html lang="pt-BR"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Descoberta de Vagas Compatíveis — EstágioMatch</title>
+  <title>Vagas de Estágio em João Pessoa — EstágioMatch</title>
+  <meta name="description" content="Vagas de estágio em João Pessoa/PB carregadas do banco de dados da API.">
+  <meta name="estagios-api-url" content="https://estagios-api.onrender.com">
   <link rel="icon" type="image/svg+xml" href="../images/estagiomatch-logo.svg">
   <link rel="stylesheet" href="../styles.css">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -22,7 +24,7 @@
             <div class="flex flex-col">
               <span class="font-headline text-title-lg text-on-navy" data-design-text-token="title-lg">EstágioMatch</span>
               <span class="font-label text-label-sm text-outline-variant" data-design-text-token="label-sm">Conciliação Acadêmica</span>
-              <span class="font-label text-label-sm text-outline-variant">Protótipo • dados não salvos</span>
+              <span class="font-label text-label-sm text-outline-variant">Dados da API • João Pessoa</span>
             </div>
           </a>
           <button id="mobile-nav-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Alternar menu de navegação" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-navy-container text-on-navy border border-outline hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change">
@@ -42,8 +44,8 @@
               <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">work_outline</span>
               <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Descoberta de Vagas</span>
             </span>
-            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[24px] h-6 px-sm rounded-full bg-primary text-on-primary tabular-nums shrink-0 border border-on-primary">
-              <span class="font-label text-label-sm" data-design-text-token="label-sm">12</span>
+            <span id="nav-jobs-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[24px] h-6 px-sm rounded-full bg-primary text-on-primary tabular-nums shrink-0 border border-on-primary">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">—</span>
             </span>
           </a>
           <a href="CandidaturasETCE.html" class="flex items-center justify-between gap-sm px-md py-md rounded text-on-navy-container hover:bg-navy-container transition-colors duration-state-change">
@@ -112,28 +114,37 @@
 
         <section class="flex flex-col md:flex-row md:items-end md:justify-between gap-md">
           <div class="flex flex-col gap-xs">
-            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Vagas Ordenadas por Score de Conciliação</h1>
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Vagas de Estágio em João Pessoa</h1>
             <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">
-              Cruzamento determinístico entre suas <strong class="text-on-surface">24h/sem livres</strong> (Sistemas para Internet • 3º Semestre) e vagas abertas.
+              Oportunidades salvas no banco de dados da API, com filtros por área, modalidade e palavra-chave.
             </p>
           </div>
           <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container shrink-0 self-start md:self-end">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
-            <span id="visible-count" class="font-label text-label-md tabular-nums" data-design-text-token="label-md">4 vagas exibidas</span>
+            <span id="visible-count" class="font-label text-label-md tabular-nums" data-design-text-token="label-md">Carregando vagas...</span>
           </span>
         </section>
 
         <!-- Barra Superior de Filtros -->
         <section aria-label="Filtros de busca de vagas" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-sm flex flex-col gap-lg">
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg">
+            <div class="flex flex-col gap-xs lg:col-span-2">
+              <label for="filter-search" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Buscar vaga</label>
+              <input id="filter-search" type="search" placeholder="Título, empresa ou descrição" autocomplete="off" class="rounded border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+            </div>
+
             <div class="flex flex-col gap-xs">
               <label for="filter-area" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Área de atuação</label>
               <select id="filter-area" class="rounded border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
                 <option value="todas">Todas as áreas</option>
-                <option value="Desenvolvimento">Desenvolvimento Web</option>
-                <option value="Dados">Dados e Analytics</option>
-                <option value="Qualidade">QA e Testes</option>
-                <option value="Infraestrutura">Infraestrutura e Cloud</option>
+                <option value="tecnologia">Tecnologia</option>
+                <option value="administracao">Administração</option>
+                <option value="marketing">Marketing</option>
+                <option value="direito">Direito</option>
+                <option value="engenharia">Engenharia</option>
+                <option value="saude">Saúde</option>
+                <option value="educacao">Educação</option>
+                <option value="nao_informado">Não informado</option>
               </select>
             </div>
 
@@ -141,202 +152,41 @@
               <label for="filter-modality" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Modalidade</label>
               <select id="filter-modality" class="rounded border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
                 <option value="todas">Todas as modalidades</option>
-                <option value="Remoto">Remoto</option>
-                <option value="Híbrido">Híbrido</option>
-                <option value="Presencial">Presencial</option>
-              </select>
-            </div>
-
-            <div class="flex flex-col gap-xs">
-              <label for="filter-shift" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Turno</label>
-              <select id="filter-shift" class="rounded border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
-                <option value="todos">Todos os turnos</option>
-                <option value="Manhã">Manhã</option>
-                <option value="Tarde">Tarde</option>
-                <option value="Flexível">Flexível</option>
-              </select>
-            </div>
-
-            <div class="flex flex-col gap-xs">
-              <label for="filter-hours" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Carga Semanal máxima</label>
-              <select id="filter-hours" class="rounded border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
-                <option value="30">Até 30h/semana</option>
-                <option value="20">Até 20h/semana</option>
+                <option value="presencial">Presencial</option>
+                <option value="hibrido">Híbrido</option>
+                <option value="remoto">Remoto</option>
+                <option value="nao_informado">Não informado</option>
               </select>
             </div>
           </div>
 
           <div class="pt-md border-t border-outline-variant flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
-            <div data-component-id="toggle-label-off" data-component-type="toggle" data-component-variant="with-label" class="flex items-center gap-md">
-              <button id="hide-conflicts-switch" type="button" role="switch" aria-checked="false" aria-label="Ocultar vagas com choque de horário" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-surface-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-                <span class="pointer-events-none inline-block h-5 w-5 translate-x-0 rounded-full bg-surface-container-lowest shadow-sm transition-transform duration-state-change"></span>
-              </button>
-              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Ocultar vagas com choque de horário</span>
-            </div>
             <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
-              Ordenação automática: maior compatibilidade horária primeiro
+              Dados carregados de <code class="font-mono text-mono-sm">GET /vagas</code> — somente vagas de João Pessoa/PB.
             </span>
+            <div class="flex flex-wrap gap-sm">
+              <button id="filter-refresh" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Atualizar</span>
+              </button>
+              <button id="filter-clear" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">filter_alt_off</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Limpar filtros</span>
+              </button>
+            </div>
           </div>
         </section>
 
         <!-- Grid de Cards de Vagas -->
-        <section aria-label="Lista de vagas compatíveis" id="jobs-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-stretch">
+        <section aria-label="Lista de vagas" id="jobs-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-stretch"></section>
 
-          <!-- Vaga 1 -->
-          <article data-job-card data-area="Desenvolvimento" data-modality="Híbrido" data-shift="Manhã" data-hours="20" data-conflict="false" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-sm flex flex-col justify-between gap-lg hover:shadow-md transition-shadow duration-surface-enter h-full">
-            <div class="flex flex-col gap-md">
-              <header class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-sm">
-                <div class="flex flex-col gap-xs min-w-0">
-                  <h2 class="font-title text-title-lg text-on-surface text-balance" data-design-text-token="title-lg">Estágio em Desenvolvimento Web Front-End</h2>
-                  <p class="font-body text-body-md text-on-surface-variant text-balance" data-design-text-token="body-md">Nexus EduTech • Tecnologia Educacional</p>
-                </div>
-                <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container shrink-0 self-start">
-                  <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">98%</span>
-                  <span class="font-label text-label-sm" data-design-text-token="label-sm">de Conciliação Horária</span>
-                </span>
-              </header>
+        <div id="jobs-state" class="flex flex-col items-center justify-center gap-md p-2xl rounded-lg border border-dashed border-outline-variant bg-surface-container-lowest text-center" role="status" aria-live="polite">
+          <span class="material-symbols-outlined text-headline-lg text-primary animate-spin" aria-hidden="true">progress_activity</span>
+          <p class="font-body text-body-lg text-on-surface">Carregando vagas do banco de dados...</p>
+          <p class="font-label text-label-md text-on-surface-variant max-w-xl">A API pode levar alguns segundos para acordar.</p>
+        </div>
 
-              <div class="flex flex-wrap gap-sm">
-                <span class="px-md py-xs rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-md tabular-nums" data-design-text-token="label-md">20h/semana</span>
-                <span class="px-md py-xs rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-md tabular-nums" data-design-text-token="label-md">Manhã - 08h às 12h</span>
-                <span class="px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md" data-design-text-token="label-md">Híbrido</span>
-              </div>
-
-              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
-                Atuação com HTML, Tailwind CSS, JavaScript e interfaces acessíveis para plataformas de aprendizagem universitária. Bolsa auxílio de R$ 1.850,00.
-              </p>
-            </div>
-
-            <footer class="pt-md border-t border-outline-variant flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
-              <span class="inline-flex items-center gap-xs text-on-success-container font-label text-label-md" data-design-text-token="label-md">
-                <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
-                <span>Sem choque com sua grade horária</span>
-              </span>
-              <button type="button" data-apply-btn data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-primary text-on-primary shadow-sm hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change shrink-0">
-                <span class="font-label text-label-lg" data-design-text-token="label-lg">Candidatar-se</span>
-              </button>
-            </footer>
-          </article>
-
-          <!-- Vaga 2 -->
-          <article data-job-card data-area="Dados" data-modality="Remoto" data-shift="Tarde" data-hours="20" data-conflict="false" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-sm flex flex-col justify-between gap-lg hover:shadow-md transition-shadow duration-surface-enter h-full">
-            <div class="flex flex-col gap-md">
-              <header class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-sm">
-                <div class="flex flex-col gap-xs min-w-0">
-                  <h2 class="font-title text-title-lg text-on-surface text-balance" data-design-text-token="title-lg">Estágio em Engenharia de Dados Júnior</h2>
-                  <p class="font-body text-body-md text-on-surface-variant text-balance" data-design-text-token="body-md">DataCampus Soluções • Analytics e Educação</p>
-                </div>
-                <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container shrink-0 self-start">
-                  <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">95%</span>
-                  <span class="font-label text-label-sm" data-design-text-token="label-sm">de Conciliação Horária</span>
-                </span>
-              </header>
-
-              <div class="flex flex-wrap gap-sm">
-                <span class="px-md py-xs rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-md tabular-nums" data-design-text-token="label-md">20h/semana</span>
-                <span class="px-md py-xs rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-md tabular-nums" data-design-text-token="label-md">Tarde - 13h às 17h</span>
-                <span class="px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md" data-design-text-token="label-md">Remoto</span>
-              </div>
-
-              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
-                Modelagem SQL, painéis indicadores de evasão escolar e automação de relatórios acadêmicos. Bolsa auxílio de R$ 2.100,00.
-              </p>
-            </div>
-
-            <footer class="pt-md border-t border-outline-variant flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
-              <span class="inline-flex items-center gap-xs text-on-success-container font-label text-label-md" data-design-text-token="label-md">
-                <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
-                <span>Sem choque com sua grade horária</span>
-              </span>
-              <button type="button" data-apply-btn data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-primary text-on-primary shadow-sm hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change shrink-0">
-                <span class="font-label text-label-lg" data-design-text-token="label-lg">Candidatar-se</span>
-              </button>
-            </footer>
-          </article>
-
-          <!-- Vaga 3 -->
-          <article data-job-card data-area="Qualidade" data-modality="Híbrido" data-shift="Flexível" data-hours="30" data-conflict="false" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-xl shadow-sm flex flex-col justify-between gap-lg hover:shadow-md transition-shadow duration-surface-enter h-full">
-            <div class="flex flex-col gap-md">
-              <header class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-sm">
-                <div class="flex flex-col gap-xs min-w-0">
-                  <h2 class="font-title text-title-lg text-on-surface text-balance" data-design-text-token="title-lg">Estágio em QA e Automação de Testes</h2>
-                  <p class="font-body text-body-md text-on-surface-variant text-balance" data-design-text-token="body-md">FinBridge Pagamentos • Serviços Financeiros</p>
-                </div>
-                <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container shrink-0 self-start">
-                  <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">91%</span>
-                  <span class="font-label text-label-sm" data-design-text-token="label-sm">de Conciliação Horária</span>
-                </span>
-              </header>
-
-              <div class="flex flex-wrap gap-sm">
-                <span class="px-md py-xs rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-md tabular-nums" data-design-text-token="label-md">30h/semana</span>
-                <span class="px-md py-xs rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-md tabular-nums" data-design-text-token="label-md">Flexível - 09h às 15h</span>
-                <span class="px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md" data-design-text-token="label-md">Híbrido</span>
-              </div>
-
-              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
-                Criação de suítes de testes automatizados end-to-end e validação de APIs REST em ambiente ágil. Bolsa auxílio de R$ 2.300,00.
-              </p>
-            </div>
-
-            <footer class="pt-md border-t border-outline-variant flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
-              <span class="inline-flex items-center gap-xs text-on-success-container font-label text-label-md" data-design-text-token="label-md">
-                <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
-                <span>Sem choque com sua grade horária</span>
-              </span>
-              <button type="button" data-apply-btn data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-primary text-on-primary shadow-sm hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change shrink-0">
-                <span class="font-label text-label-lg" data-design-text-token="label-lg">Candidatar-se</span>
-              </button>
-            </footer>
-          </article>
-
-          <!-- Vaga 4: Conflito Parcial -->
-          <article data-job-card data-area="Infraestrutura" data-modality="Presencial" data-shift="Manhã" data-hours="20" data-conflict="true" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-warning rounded-lg p-xl shadow-sm flex flex-col justify-between gap-lg hover:shadow-md transition-shadow duration-surface-enter h-full">
-            <div class="flex flex-col gap-md">
-              <header class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-sm">
-                <div class="flex flex-col gap-xs min-w-0">
-                  <h2 class="font-title text-title-lg text-on-surface text-balance" data-design-text-token="title-lg">Estágio em Suporte e Infraestrutura Cloud</h2>
-                  <p class="font-body text-body-md text-on-surface-variant text-balance" data-design-text-token="body-md">Vértice Cloud Corp • Infraestrutura e Redes</p>
-                </div>
-                <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-warning-container text-on-warning-container shrink-0 self-start">
-                  <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">74%</span>
-                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Conciliação Parcial</span>
-                </span>
-              </header>
-
-              <div class="flex flex-wrap gap-sm">
-                <span class="px-md py-xs rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-md tabular-nums" data-design-text-token="label-md">20h/semana</span>
-                <span class="px-md py-xs rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-md tabular-nums" data-design-text-token="label-md">Manhã - 08h às 12h</span>
-                <span class="px-md py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md" data-design-text-token="label-md">Presencial</span>
-              </div>
-
-              <div role="alert" data-component-id="alert-warning" data-component-type="alert" data-component-variant="warning" class="flex items-start gap-md p-md rounded bg-warning-container text-on-warning-container border border-warning">
-                <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">warning</span>
-                <div class="flex flex-col gap-xs">
-                  <span class="font-label text-label-lg tabular-nums" data-design-text-token="label-lg">Conflito parcial na Quinta-feira (10h–12h)</span>
-                  <span class="font-body text-body-md" data-design-text-token="body-md">Sobreposição detectada com a disciplina Engenharia de Software.</span>
-                </div>
-              </div>
-
-              <div class="p-md rounded bg-surface-container-low border border-outline-variant flex flex-col gap-xs">
-                <div class="flex items-center gap-xs text-primary">
-                  <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_awesome</span>
-                  <span class="font-label text-label-md" data-design-text-token="label-md">Sugestão de Turno Alternativo: Tarde (13h às 17h) ou Remoto Flexível</span>
-                </div>
-                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
-                  A empresa aceita adequação de horário para manter 100% da carga acadêmica protegida.
-                </p>
-              </div>
-            </div>
-
-            <footer class="pt-md border-t border-outline-variant flex items-center justify-end gap-md">
-              <button type="button" data-apply-btn data-component-id="button-warning" data-component-type="button" data-component-variant="secondary" class="w-full sm:w-auto inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-warning-container text-on-warning-container border border-warning hover:bg-warning hover:text-on-warning focus-visible:outline focus-visible:outline-2 focus-visible:outline-warning transition-colors duration-state-change">
-                <span class="font-label text-label-lg" data-design-text-token="label-lg">Candidatar-se com Turno Alternativo</span>
-              </button>
-            </footer>
-          </article>
-
-        </section>
+        <div id="jobs-more" class="flex justify-center"></div>
 
       </main>
     </div>
